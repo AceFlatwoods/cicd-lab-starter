@@ -10,6 +10,20 @@ The starter includes a home page, a health endpoint, and a passing health endpoi
 - Git
 - GitHub and Render accounts for the deployment sections
 
+## Notes for myself
+
+package.json
+
+It contains some commands we run, these are our checks, these are typecheck which looks for typescript errors, test which will use node test runner to look at the app test files and any tests that are in it and build that runs the typescript compiler because it needs to compile TS to JS
+
+We added "verify" in order to run those in a single command, better than running those 3 sepparately, each powershell command is sepparated by &&
+
+In order to run it, you do "npm run verify" as you might have imagined, it then goes thru all those 3 and that's it pretty much, that's the entire thing
+
+As a second Note, this all is explained in the documentation down there, these, as the name implies are notes I was making while watching the video
+
+As a third note, I had to create a fnm folder in C:/fnm and add an environment account variable thingy due to my username containing an "&" and that breaking something along the way.
+
 ## Get started
 
 Clone the starter into a new folder:
