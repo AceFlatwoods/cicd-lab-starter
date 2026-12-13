@@ -8,7 +8,7 @@ app.get('/', (_request, response) => {
   // It's merely just this pretty much, 3 HTML lines
   response.type('html').send(`
     <h1>CI/CD Lab</h1>
-    <p>The application is running.</p>
+    <p>The application is running, verily, I am doing this, lo and behold.</p>
     <p>Version ${version}</p>
   `);
 });
