@@ -1,0 +1,39 @@
+# Tis for Render and Github actions
+name: CI
+
+# When will this run? When pushing to branch main or when pull requestas are made to main branch, simple as
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# We need to be able to read the files 
+permissions:
+  contents: read
+
+# Jobs that we are running, the verify object has a name, it runs on ubuntu (It's a VM, yes) and the timeout's just so it doesn't run forever
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+# Steps, name says what they do
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24 # We want this to match the version in package.json
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify application
+        run: npm run verify # We did that!!!
