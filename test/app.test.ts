@@ -41,3 +41,12 @@ test('GET /api/health returns a healthy response', async () => { //Just to make 
     status: 'ok', //Unsure of what this exactly does but it's the same as the previous apparently? Just tests for a "deep quality" instead
   });
 });
+
+test('GET /api/version returns the current version', async () => {
+  const response = await fetch(`${baseUrl}/api/version`);
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    version: process.env.APP_VERSION ?? 'development',
+  });
+});
